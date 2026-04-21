@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0A6A56" />
+  <title>Fotobiorreactor Microalgas | UCO</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png" />
+  
+  <link rel="stylesheet" href="styles.css" />
+  
+  <script src="https://kit.fontawesome.com/4e6f97c1d3.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+  <div id="info-modal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal" id="close-info-modal">&times;</span>
+      <div id="modal-icon-container"></div>
+      <h3 id="modal-title"></h3>
+      <p id="modal-text"></p>
+    </div>
+  </div>
+
+  <div id="modal-characteristics" class="modal">
+    <div class="modal-content">
+      <span class="close-modal">&times;</span>
+      <h3>Principales Características</h3>
+      <ul class="modal-list">
+        <li><i class="fas fa-leaf"></i> Alta capacidad de capturar dióxido de carbono (CO₂).</li>
+        <li><i class="fas fa-wind"></i> Produce oxígeno mediante fotosíntesis.</li>
+        <li><i class="fas fa-utensils"></i> Rica en proteínas, vitaminas y compuestos útiles.</li>
+        <li><i class="fas fa-chart-line"></i> Tiene un crecimiento rápido y eficiente.</li>
+        <li><i class="fas fa-shield-alt"></i> Es altamente resistente a condiciones ambientales.</li>
+      </ul>
+    </div>
+  </div>
+  
+  <div id="modal-why" class="modal">
+    <div class="modal-content">
+      <span class="close-modal">&times;</span>
+      <h3>¿Por qué ella?</h3>
+      <p>La Chlorella minutissima es considerada una de las microalgas más productivas y resistentes del mundo.</p>
+      <p>Ideal para proyectos sostenibles por su rápido crecimiento, fácil adaptación y múltiples beneficios ambientales y económicos.</p>
+    </div>
+  </div>
+  
+  <section id="landing" class="active">
+    <div class="landing-content">
+      <img src="images/unicor_acreditada.png" alt="Universidad de Córdoba" class="logo" />
+      
+      <h1>Fotobiorreactor con Microalgas</h1>
+      <p>Capturando CO₂ y generando futuro sostenible</p>
+      
+      <button id="startBtn" class="btn-primary">Explorar <i class="fas fa-arrow-right"></i></button>
+    </div>
+  </section>
+
+  <div id="carousel" class="carousel">
+    
+    <section class="slide">
+      <h2>¿Qué es un fotobiorreactor?</h2>
+      <div class="illustration main-image-container">
+        <img src="images/Cultivo_microalga.gif" alt="Fotobiorreactor" class="rounded-image" />
+      </div>
+      <div class="slide-text-content">
+        <p>Un fotobiorreactor es un sistema cerrado y transparente donde se cultivan microalgas usando luz, agua y aire. Funciona como una “pecera especial” que permite que estos microorganismos crezcan de forma controlada, ayudando a capturar dióxido de carbono (CO₂) y a producir sustancias útiles.</p>
+      </div>
+      <div class="interactives">
+        <div class="bubble" id="icon-light" data-label="biocombustible">
+          <img src="images/Biocombustible.png" alt="Biocombustible" />
+        </div>
+        <div class="bubble" id="icon-co2" data-label="suplemento">
+          <img src="images/suplemento.png" alt="suplemento" />
+        </div>
+        <div class="bubble" id="icon-air" data-label="pigmento">
+          <img src="images/pigmento-verde.png" alt="pigmento" />
+        </div>
+        <div class="bubble" id="icon-temp" data-label="o2">
+          <img src="images/o2.png" alt="o2" />
+        </div>
+      </div>
+    </section>
+
+    <section class="slide protagonist-slide">
+      <h2>¿Sabes cuál es nuestro protagonista?</h2>
+      
+      <div class="illustration main-image-container">
+        <img src="images/chlorella_microscopio.png" alt="Chlorella minutissima al microscopio" class="rounded-image" />
+      </div>
+      
+      <h3>Chlorella minutissima</h3>
+      
+      <div class="slide-text-content">
+        <p>Es una microalga microscópica que crece en el agua y utiliza la luz solar para desarrollarse, igual que las plantas.</p>
+      </div>
+      
+      <div class="interactives">
+        <div class="bubble modal-trigger" data-modal="modal-characteristics" data-label="características">
+          <img src="images/caracteristicas_chlorella.png" alt="Características" />
+          <span class="bubble-label">Características</span>
+        </div>
+        
+        <div class="bubble modal-trigger" data-modal="modal-why" data-label="por qué ella">
+          <img src="images/por_que_chlorella.png" alt="¿Por qué trabajamos con ella?" />
+          <span class="bubble-label">¿Por qué ella?</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide counter-slide">
+      <h2>¿Cuánto CO₂ capturamos?</h2>
+      <div class="counter" id="co2Counter">0</div>
+      <p class="unit">kg de CO₂ capturado</p>
+      <div class="equivalences">
+        <div class="equiv-card"><i class="fas fa-tree"></i> <span id="trees">0</span> árboles plantados</div>
+        <div class="equiv-card"><i class="fas fa-car"></i> <span id="cars">0</span> km en coche evitados</div>
+      </div>
+      <div class="slider-container">
+        <label>Proyección:</label>
+        <input type="range" id="projection" min="1" max="12" value="1" />
+        <span id="monthsLabel">1 mes</span>
+      </div>
+    </section>
+
+    <section class="slide team-map">
+      <h2>Conoce al equipo</h2>
+      
+      <div class="map-container illustration">
+        <img src="images/fotobiorreactor.png" alt="Fotobiorreactor" class="map-center-node" />
+        
+        <a href="https://unicordoba.edu.co/facultad-de-ciencias-basicas/biologia/#investigacion-extension" target="_blank" class="map-node node-univ">
+          <img src="images/unicor_acreditada.png" alt="Universidad de Córdoba" />
+        </a>
+        
+        <a href="https://www.terminaldemonteria.com/" target="_blank" class="map-node node-terminal">
+          <img src="images/logo_terminal.png" alt="Terminal de transportes de Montería" />
+        </a>
+        
+        <a href="https://www.monteria.gov.co/publicaciones/2145/portal-web-de-la-secretaria-de-planeacion-municipal/#" target="_blank" class="map-node node-cv">
+          <img src="images/logo_cv.png" alt="Centro Verde - Alcaldía de Montería" />
+        </a>
+        
+      </div>
+    </section>
+  </div>
+
+  <div class="nav-arrows">
+    <button id="prevBtn"><i class="fas fa-chevron-left"></i></button>
+    <button id="nextBtn"><i class="fas fa-chevron-right"></i></button>
+  </div>
+
+  <script src="app.js"></script>
+
+</body>
+</html>
